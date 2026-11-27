@@ -890,7 +890,18 @@ l.sort(function(x,y){return C.s=="a"?x.p-y.p:C.s=="d"?y.p-x.p:x.t.localeCompare(
 $("#cl").innerHTML=l.length?l.slice(0,C.n).map(item).join(""):'<div class="none">Ештеңе табылмады. Іздеуді немесе сүзгілерді өзгертіп көріңіз.</div>';
 $("#more").style.display=l.length>C.n?"inline-block":"none"}
 function catInit(P){catList();var f=function(id,k,fn){$(id).addEventListener("input",function(){C[k]=fn?fn(this.value):this.value;C.n=8;if(k=="max")$("#mv").textContent=money(C.max);catList()})};
-f("#cq","q");f("#cg","g");f("#cm","max",Number);f("#cs","s");("#more").onclick=function()C.n+=8;catList();if(P.get("focus"))("#cq").focus()}
+f("#cq", "q");
+f("#cg", "g");
+f("#cm", "max", Number);
+f("#cs", "s");
+
+$("#more").onclick = function () {
+  C.n += 8;
+  catList();
+  if (P.get("focus")) {
+    $("#cq").focus();
+  }
+};
 function detail(id){var b=bk(id);if(!b)return '<div class="pg"><h1>Кітап табылмады</h1><a class="btn" href="#/catalog">Каталогқа оралу</a></div>';
 var rel=BK.filter(function(x){return x.g==b.g&&x.id!=b.id}).slice(0,4);
 return '<div class="pg"><div class="det"><div>'+cover(b,"")+'</div><div><p class="eb">'+b.g+'</p><h1>'+b.t+'</h1><p>'+b.a+'</p><p>'+b.d+'</p><dl><dt>Тілі</dt><dd>'+b.l+'</dd><dt>Атмосфера</dt><dd><button class="ic mbtn" data-mood="'+MOOD[b.g]+'">'+MN[MOOD[b.g]]+'</button></dd><dt>Қолда бар</dt><dd>Иә (демо)</dd><dt>Беттер саны</dt><dd>белгісіз</dd></dl><p class="pr">'+money(b.p)+'</p><button class="btn" data-add="'+b.id+'">Себетке салу</button><button class="btn o" data-fav="'+b.id+'">'+(favs.indexOf(b.id)>-1?"Таңдаулыдан алу":"Таңдаулыға қосу")+'</button></div></div>'+(rel.length?'<h2 style="margin:70px 0 24px">Ұқсас кітаптар</h2><div class="grid">'+rel.map(item).join("")+'</div>':"")+'</div>'}
